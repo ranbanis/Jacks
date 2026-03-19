@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacqueline ✨ A Website She Didn't Ask For But Deserves</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Caveat:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hot-pink: #FF3CAC;
+    --coral: #FF6B6B;
+    --sunny: #FFD93D;
+    --mint: #6BCB77;
+    --sky: #4D96FF;
+    --lavender: #C77DFF;
+    --cream: #FFF8F0;
+    --dark: #1a1a2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    background: var(--hot-pink);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: multiply;
+    transition: transform 0.15s ease, background 0.2s;
+  }
+  .cursor-trail {
+    width: 8px; height: 8px;
+    background: var(--sunny);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    mix-blend-mode: multiply;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 0; bottom: 0;
+    width: 80px;
+    background: var(--dark);
+    clip-path: polygon(0 0, 0% 100%, 100% 50%);
+    z-index: 3;
+  }
+
+  .tag-line {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--sunny);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    animation: fadeSlideUp 0.8s 0.2s both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    font-weight: 900;
+    color: white;
+    line-height: 0.95;
+    animation: fadeSlideUp 0.8s 0.4s both;
+  }
+
+  .hero-title .accent {
+    color: var(--hot-pink);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--lavender);
+    margin-top: 24px;
+    animation: fadeSlideUp 0.8s 0.6s both;
+  }
+
+  .hero-disclaimer {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    margin-top: 40px;
+    font-style: italic;
+    animation: fadeSlideUp 0.8s 0.8s both;
+  }
+
+  .hero-right {
+    background: linear-gradient(135deg, #FF3CAC 0%, #C77DFF 40%, #4D96FF 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    animation: blobFloat 6s ease-in-out infinite;
+  }
+  .blob-1 { width: 300px; height: 300px; background: var(--sunny); top: 10%; left: 10%; animation-delay: 0s; }
+  .blob-2 { width: 200px; height: 200px; background: var(--mint); bottom: 20%; right: 10%; animation-delay: 2s; }
+  .blob-3 { width: 150px; height: 150px; background: var(--coral); top: 50%; left: 40%; animation-delay: 4s; }
+
+  .hero-emoji-cloud {
+    font-size: 4rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: floatBounce 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+  }
+  .hero-emoji-cloud span {
+    display: block;
+    font-size: 2rem;
+    font-family: 'Caveat', cursive;
+    color: white;
+    margin-top: 16px;
+  }
+
+  /* ===== FLOATING CARDS NAV ===== */
+  .nav-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 60px 40px;
+    flex-wrap: wrap;
+  }
+
+  .nav-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 32px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 6px 6px 0 var(--dark);
+    border: 2px solid var(--dark);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: var(--dark);
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  .nav-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 var(--dark);
+  }
+  .nav-card .icon { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+  .nav-card.pink { background: #FFE5F1; }
+  .nav-card.yellow { background: #FFF9D6; }
+  .nav-card.green { background: #E5FFE8; }
+  .nav-card.blue { background: #E5F0FF; }
+  .nav-card.purple { background: #F3E5FF; }
+
+  /* ===== SECTIONS WRAPPER ===== */
+  section {
+    padding: 80px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    color: var(--hot-pink);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 40px;
+  }
+
+  /* ===== DENTAL SECTION ===== */
+  #dental {
+    background: #FFF0F5;
+    border-radius: 40px;
+    margin: 0 40px 60px;
+    max-width: none;
+    padding: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #dental::before {
+    content: '🦷';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.05;
+    right: -60px;
+    top: -40px;
+    line-height: 1;
+  }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .fact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    border-left: 6px solid var(--hot-pink);
+    box-shadow: 4px 4px 0 #FFB3D1;
+    transition: transform 0.2s;
+  }
+  .fact-card:hover { transform: translateY(-6px); }
+  .fact-card .fact-emoji { font-size: 2.5rem; margin-bottom: 12px; }
+  .fact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 8px; }
+  .fact-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+  .fact-card.yellow { border-left-color: var(--sunny); box-shadow: 4px 4px 0 #FFE98A; }
+  .fact-card.green { border-left-color: var(--mint); box-shadow: 4px 4px 0 #AAEDB4; }
+  .fact-card.blue { border-left-color: var(--sky); box-shadow: 4px 4px 0 #AACCFF; }
+
+  /* ===== VIBES SECTION ===== */
+  #vibes {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    padding: 80px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .vibe-card {
+    border-radius: 30px;
+    padding: 50px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .vibe-card:hover { transform: scale(1.03) rotate(1deg); }
+  .vibe-card .big-emoji { font-size: 5rem; }
+  .vibe-card h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; }
+  .vibe-card p { font-size: 0.95rem; line-height: 1.6; opacity: 0.85; }
+  .vibe-card.dance { background: linear-gradient(135deg, #FF3CAC, #C77DFF); color: white; }
+  .vibe-card.food { background: linear-gradient(135deg, #FFD93D, #FF6B6B); color: white; }
+  .vibe-card.travel { background: linear-gradient(135deg, #4D96FF, #6BCB77); color: white; }
+
+  .vibe-card .joke-bubble {
+    background: rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  /* ===== PICKUPLINE MACHINE ===== */
+  #pickuplines {
+    background: var(--dark);
+    border-radius: 40px;
+    margin: 0 40px 60px;
+    padding: 80px;
+    max-width: none;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #pickuplines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255,60,172,0.2), transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(77,150,255,0.2), transparent 60%);
+  }
+  #pickuplines .section-label { color: var(--lavender); }
+  #pickuplines .section-title { color: white; }
+  #pickuplines .section-title span { color: var(--hot-pink); font-style: italic; }
+
+  .pickupline-display {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 48px 60px;
+    margin: 40px auto;
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(20px);
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pickupline-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: white;
+    font-style: italic;
+    line-height: 1.5;
+    transition: opacity 0.3s;
+  }
+
+  .pickup-btn {
+    background: linear-gradient(135deg, var(--hot-pink), var(--lavender));
+    color: white;
+    border: none;
+    padding: 18px 48px;
+    border-radius: 60px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 30px rgba(255,60,172,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pickup-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(255,60,172,0.7);
+  }
+  .pickup-btn:active { transform: translateY(0); }
+
+  .heart-shower {
+    position: fixed;
+    pointer-events: none;
+    z-index: 8888;
+    font-size: 1.5rem;
+  }
+
+  /* ===== LOVE LANG / TOUCH ===== */
+  #lovelang {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .touch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .touch-visual {
+    background: linear-gradient(135deg, #FFE5F1, #EDE0FF);
+    border-radius: 40px;
+    padding: 60px 40px;
+    text-align: center;
+    font-size: 7rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .touch-visual::after {
+    content: 'Click me!';
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: var(--hot-pink);
+    opacity: 0.7;
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,60,172,0.3);
+    transform: scale(0);
+    animation: rippleOut 0.8s linear forwards;
+    pointer-events: none;
+  }
+
+  .touch-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+  .touch-content h2 em { color: var(--hot-pink); font-style: italic; }
+  .touch-content p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 16px;
+  }
+
+  .love-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .love-tag {
+    background: #FFE5F1;
+    color: var(--hot-pink);
+    border-radius: 60px;
+    padding: 8px 20px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 2px solid #FFB3D1;
+  }
+
+  /* ===== APPRECIATION WALL ===== */
+  #appreciation {
+    padding: 80px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .appreciation-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .appr-card {
+    border-radius: 24px;
+    padding: 36px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .appr-card:hover { transform: translateY(-8px) rotate(-1deg); }
+  .appr-card:nth-child(even):hover { transform: translateY(-8px) rotate(1deg); }
+
+  .appr-card.c1 { background: #FFF0F5; grid-row: span 1; }
+  .appr-card.c2 { background: #FFFBE5; grid-row: span 1; }
+  .appr-card.c3 { background: #EEF8FF; grid-row: span 1; }
+  .appr-card.c4 { background: #F0FFF0; grid-row: span 1; }
+  .appr-card.c5 { background: #F5F0FF; grid-row: span 1; }
+  .appr-card.c6 { background: #FFF0E5; grid-row: span 1; }
+
+  .appr-card .appr-icon { font-size: 3rem; margin-bottom: 16px; }
+  .appr-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .appr-card p { font-size: 0.95rem; color: #555; line-height: 1.7; }
+  .appr-card .joke-note {
+    margin-top: 16px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--hot-pink);
+  }
+
+  /* ===== FINAL NOTE ===== */
+  #finale {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 40px;
+    margin: 0 40px 100px;
+    padding: 100px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stars-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  #finale h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 30px;
+  }
+  #finale h2 em { color: var(--sunny); font-style: italic; }
+  #finale p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 600px;
+    margin: 0 auto 16px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+  }
+
+  .finale-cta {
+    display: inline-block;
+    margin-top: 40px;
+    background: linear-gradient(135deg, var(--hot-pink), var(--sunny));
+    color: white;
+    padding: 20px 56px;
+    border-radius: 100px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 60px rgba(255,60,172,0.5);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .finale-cta:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 100px rgba(255,60,172,0.8);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.1); }
+  }
+  @keyframes floatBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes rippleOut {
+    to { transform: scale(6); opacity: 0; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+  @keyframes heartPop {
+    0% { transform: translateY(0) scale(0); opacity: 1; }
+    100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+  }
+  @keyframes heartFloat {
+    to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: #aaa;
+  }
+  footer span { color: var(--hot-pink); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .hero-left::after { display: none; }
+    #vibes { grid-template-columns: 1fr; padding: 40px 20px; }
+    .touch-grid { grid-template-columns: 1fr; }
+    .appreciation-masonry { grid-template-columns: 1fr 1fr; }
+    section, #dental, #pickuplines, #finale { padding: 50px 30px; margin: 0 20px 40px; }
+    #lovelang { padding: 50px 20px; }
+  }
+  @media (max-width: 600px) {
+    .hero-left { padding: 50px 30px; }
+    .appreciation-masonry { grid-template-columns: 1fr; }
+    .nav-cards { gap: 12px; padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="tag-line">✦ A website by someone very in love ✦</p>
+    <h1 class="hero-title">
+      Jacque<br>
+      <span class="accent">line.</span>
+    </h1>
+    <p class="hero-subtitle">Dental student by day. The love of my life. Always. 💗</p>
+    <p class="hero-disclaimer">* No teeth were harmed in the making of this website. Her smile, however, caused irreversible heart damage.</p>
+  </div>
+  <div class="hero-right">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="hero-emoji-cloud">
+      🦷💃🍜✈️💋
+      <span>"Did it hurt when you<br>fell from heaven?<br>— Jacqueline, probably 😂"</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAV CARDS ===== -->
+<div class="nav-cards">
+  <a href="#dental" class="nav-card pink">
+    <span class="icon">🦷</span>
+    The Dentist
+  </a>
+  <a href="#vibes" class="nav-card yellow">
+    <span class="icon">💃</span>
+    Her World
+  </a>
+  <a href="#pickuplines" class="nav-card purple">
+    <span class="icon">😏</span>
+    Pickup Lines
+  </a>
+  <a href="#lovelang" class="nav-card green">
+    <span class="icon">🤗</span>
+    Love Language
+  </a>
+  <a href="#appreciation" class="nav-card blue">
+    <span class="icon">✨</span>
+    Why She's It
+  </a>
+</div>
+
+<!-- ===== DENTAL SECTION ===== -->
+<section id="dental">
+  <p class="section-label">Her Superpower</p>
+  <h2 class="section-title">Future DDS.<br>Current Cause of<br>Tooth Envy. 🦷</h2>
+  <p style="font-size:1.1rem; color:#555; max-width:600px; line-height:1.8;">She spends her days learning how to fix everyone else's teeth — while her smile puts every patient's to shame. The universe loves irony.</p>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <div class="fact-emoji">😁</div>
+      <h3>The Best Smile</h3>
+      <p>Genuinely illegal. Should be studied by dental schools as the gold standard. Has rendered at least one person (me) completely useless.</p>
+      <p style="margin-top:12px; font-family:'Caveat',cursive; color:var(--hot-pink); font-size:1.05rem;">Plot twist: she's also studying how smiles work. She already knows hers is too powerful.</p>
+    </div>
+    <div class="fact-card yellow">
+      <div class="fact-emoji">🧠</div>
+      <h3>Studying Dentistry</h3>
+      <p>Anatomy of teeth, nerves, procedures — she handles things that would make most people faint, and still looks amazing doing it.</p>
+      <p style="margin-top:12px; font-family:'Caveat',cursive; color:#b8860b; font-size:1.05rem;">"Open wide" will never sound the same again. 😂</p>
+    </div>
+    <div class="fact-card green">
+      <div class="fact-emoji">💅</div>
+      <h3>Fashion-Forward Dentist</h3>
+      <p>Most people associate dentists with white coats and clinical vibes. Jacqueline somehow makes it look like a runway. We stan.</p>
+    </div>
+    <div class="fact-card blue">
+      <div class="fact-emoji">🌟</div>
+      <h3>Future Boss</h3>
+      <p>One day she'll have her own practice. Her patients will leave with both perfect teeth AND a story about meeting the most charming dentist ever.</p>
+      <p style="margin-top:12px; font-family:'Caveat',cursive; color:var(--sky); font-size:1.05rem;">Disclaimer: I'm biased but I'm also right.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIBES SECTION ===== -->
+<div id="vibes">
+  <div class="vibe-card dance">
+    <div class="big-emoji">💃</div>
+    <h2>Born to Dance</h2>
+    <p>The way she moves? Criminally good. Whether it's a planned night out or the kitchen at 11pm — if there's music, there's Jacqueline, and there's magic.</p>
+    <div class="joke-bubble">My moves are... a cry for help. She dances. I flail. We balance each other out. 🕺😅</div>
+  </div>
+  <div class="vibe-card food">
+    <div class="big-emoji">🍜</div>
+    <h2>Eat First, Ask Later</h2>
+    <p>She loves food with her whole heart. Trying new restaurants, ordering the thing she's never had before, eating with actual joy — it's one of my favourite things to watch.</p>
+    <div class="joke-bubble">Her stomach is a world traveller on its own. 🌎 Respect. 🙌</div>
+  </div>
+  <div class="vibe-card travel">
+    <div class="big-emoji">✈️</div>
+    <h2>Wanderlust Energy</h2>
+    <p>She collects experiences the way others collect stamps. Every new place is an adventure, a memory, a story she'll tell with her whole chest. I want to see every corner of the world with her.</p>
+    <div class="joke-bubble">She travels. I carry the bags. This is love. 🧳❤️</div>
+  </div>
+</div>
+
+<!-- ===== PICKUP LINE MACHINE ===== -->
+<section id="pickuplines">
+  <p class="section-label">Dedicated to Jacqueline</p>
+  <h2 class="section-title">She loves <span>pickup lines.</span><br>So here's an infinite supply. 😏</h2>
+  <p style="color:rgba(255,255,255,0.5); font-family:'Caveat',cursive; font-size:1.2rem;">Because if she can use them on me, fair is fair. Press the button. I dare you.</p>
+
+  <div class="pickupline-display">
+    <p class="pickupline-text" id="pickuplineText">
+      "Are you a dentist? Because you've been working on my heart for a long time." 😏
+    </p>
+  </div>
+
+  <button class="pickup-btn" id="pickupBtn" onclick="nextPickupLine()">
+    💌 Give me another one!
+  </button>
+</section>
+
+<!-- ===== LOVE LANGUAGE ===== -->
+<section id="lovelang">
+  <div class="touch-grid">
+    <div class="touch-visual" id="touchVisual" onclick="addRipple(event, this)">
+      🤗
+    </div>
+    <div class="touch-content">
+      <p class="section-label">Her Love Language</p>
+      <h2>Touch is how she<br>says <em>"I'm here."</em></h2>
+      <p>Touch as a love language is one of the most human things in existence. It's presence made physical. It says "I choose to be close to you" without needing a single word.</p>
+      <p>A held hand during a long drive. A hug that lasts a few seconds longer than needed. Leaning on each other because some moments are just better shared shoulder-to-shoulder.</p>
+      <p style="font-family:'Caveat',cursive; font-size:1.2rem; color:var(--hot-pink);">Click the box. It gives hugs now. You're welcome. 🤭</p>
+      <div class="love-tags">
+        <span class="love-tag">👐 Hand-holder</span>
+        <span class="love-tag">🤗 Hugger</span>
+        <span class="love-tag">💆 Presence person</span>
+        <span class="love-tag">🫂 Just... close</span>
+        <span class="love-tag">✨ Warmth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPRECIATION WALL ===== -->
+<section id="appreciation">
+  <p class="section-label">The Real Ones</p>
+  <h2 class="section-title">All the reasons she's<br>completely, ridiculously<br>it for me. ✨</h2>
+
+  <div class="appreciation-masonry">
+    <div class="appr-card c1">
+      <div class="appr-icon">😁</div>
+      <h3>That Smile Though</h3>
+      <p>It's genuinely unfair. She smiles and the room recalibrates. I've lost complete trains of thought because of it. Multiple times. I have no regrets.</p>
+      <p class="joke-note">Medically: my heart rate says this is a problem. Emotionally: it's perfect. 💗</p>
+    </div>
+    <div class="appr-card c2">
+      <div class="appr-icon">💇‍♀️</div>
+      <h3>The Hair</h3>
+      <p>Look — I don't know what she does with it, but it always looks incredible. It should be studied. It's doing things that defy basic physics.</p>
+      <p class="joke-note">Haircare brands should pay her. That's free advertising she's walking around with. 😂</p>
+    </div>
+    <div class="appr-card c3">
+      <div class="appr-icon">👗</div>
+      <h3>Fashion Sense</h3>
+      <p>She puts together outfits that make it look effortless and intentional at the same time. She gets it. I don't know how. I've accepted I never will.</p>
+      <p class="joke-note">My fashion sense: clean shirt. Her fashion sense: magazine cover. Humble partnership. ✨</p>
+    </div>
+    <div class="appr-card c4">
+      <div class="appr-icon">🌊</div>
+      <h3>How She Makes Me Feel</h3>
+      <p>There's this thing that happens when you're around someone who actually sees you. I feel it every time. Calmer. More like myself. Luckier than I deserve.</p>
+      <p class="joke-note">I would give her everything. No notes. Full commit. 🙌</p>
+    </div>
+    <div class="appr-card c5">
+      <div class="appr-icon">😂</div>
+      <h3>The Pickup Lines</h3>
+      <p>She finds a random pickup line on the internet and deploys it completely deadpan. No warning. No mercy. It's objectively hilarious every single time.</p>
+      <p class="joke-note">"Do you have a map? I keep getting lost in your eyes." — delivered to me. In public. She walked away smiling. I stood there. 💀</p>
+    </div>
+    <div class="appr-card c6">
+      <div class="appr-icon">🌍</div>
+      <h3>Her Curiosity</h3>
+      <p>She wants to eat new things, go new places, try new experiences. There's a kind of energy in people who actually want to live their life — she has it in full.</p>
+      <p class="joke-note">Lifetime travel partner secured. She brings the itinerary. I bring snacks. 🍟</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINALE ===== -->
+<section id="finale" style="max-width:none;">
+  <div class="stars-bg" id="starsBg"></div>
+  <h2>I want to give you<br>the whole world,<br><em>Jacqueline.</em> 🌍</h2>
+  <p>Every city. Every meal. Every song you want to dance to. Every ridiculous pickup line from some corner of the internet. Every hug that says "I'm not going anywhere." Every single moment I can give you — I want to give you.</p>
+  <p style="margin-top:10px;">You make everything better just by being you. And that's not a small thing. That's everything. 💗</p>
+  <button class="finale-cta" onclick="launchHearts()">💝 Send her all the love 💝</button>
+</section>
+
+<footer>
+  Made with 💗 by someone who is absolutely <span>down bad</span> for Jacqueline.<br>
+  <span style="font-size:0.9rem; color:#888;">No dental insurance was billed for the creation of this site.</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let tx = 0, ty = 0;
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 10 + 'px';
+    cursor.style.top = e.clientY - 10 + 'px';
+    setTimeout(() => {
+      trail.style.left = e.clientX - 4 + 'px';
+      trail.style.top = e.clientY - 4 + 'px';
+    }, 100);
+  });
+
+  // Pickup lines
+  const lines = [
+    "Are you a dentist? Because you've been working on my heart for a long time. 😏",
+    "Do you have a map? I keep getting lost in your eyes. 🗺️",
+    "Are you a parking ticket? Because you've got 'fine' written all over you. 😂",
+    "Is your name Google? Because you have everything I've been searching for. 🔍",
+    "Are you a magician? Because whenever I look at you, everyone else disappears. 🎩",
+    "Do you believe in love at first sight, or should I walk by again? 🚶‍♀️",
+    "Are you a camera? Because every time I look at you, I smile. 📸",
+    "Is your dad a chef? Because you're a whole meal. 🍽️",
+    "Do you have a Band-Aid? I scraped my knee falling for you. 🩹",
+    "Are you from Tennessee? Because you're the only ten I see. 🙈",
+    "If you were a vegetable, you'd be a cute-cumber. 🥒 (Yes she'd use this. Yes I'd laugh.)",
+    "Are you a dentist? Because I can't smile without you. 🦷💕",
+    "Is it hot in here or is it just you? 🔥",
+    "Do you like science? Because I've got great chemistry with you. ⚗️",
+    "Are you made of copper and tellurium? Because you're CuTe. 🧪",
+    "I must be a snowflake because I've fallen for you. ❄️",
+    "Do you have a sunburn, or are you always this hot? ☀️",
+    "Are you a time traveller? Because I see you in my future. ⏰",
+    "If stars fell every time I thought of you, the sky would be empty. 🌟",
+    "You must be the square root of -1 because you can't be real. 🤓 (too nerdy? she'd still use it)"
+  ];
+  let lineIndex = 0;
+  function nextPickupLine() {
+    const el = document.getElementById('pickuplineText');
+    el.style.opacity = 0;
+    setTimeout(() => {
+      lineIndex = (lineIndex + 1) % lines.length;
+      el.textContent = '"' + lines[lineIndex] + '"';
+      el.style.opacity = 1;
+    }, 300);
+    spawnHearts(document.getElementById('pickupBtn'));
+  }
+
+  // Heart spawn on button
+  function spawnHearts(el) {
+    const rect = el.getBoundingClientRect();
+    const emojis = ['💗','💖','💕','💝','💓','🩷','❤️','🌸'];
+    for (let i = 0; i < 10; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart-shower';
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = (rect.left + Math.random() * rect.width) + 'px';
+      h.style.top = rect.top + 'px';
+      h.style.animation = `heartPop ${0.8 + Math.random() * 0.6}s ease-out forwards`;
+      h.style.animationDelay = Math.random() * 0.3 + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }
+  }
+
+  // Ripple effect on touch card
+  function addRipple(e, el) {
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    ripple.style.width = ripple.style.height = '80px';
+    ripple.style.marginLeft = '-40px';
+    ripple.style.marginTop = '-40px';
+    el.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 900);
+  }
+
+  // Launch hearts from finale
+  function launchHearts() {
+    const emojis = ['💗','💖','💕','🌸','✨','🩷','💫','❤️','🌺','💝'];
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.style.cssText = `
+          position:fixed; pointer-events:none; z-index:9999;
+          font-size:${1.2 + Math.random()*2}rem;
+          left:${Math.random()*100}vw;
+          bottom:-50px;
+          animation: heartFloat ${3 + Math.random()*4}s ease-out forwards;
+        `;
+        h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }, i * 80);
+    }
+  }
+
+  // Generate stars
+  const starsContainer = document.getElementById('starsBg');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%; top:${Math.random()*100}%;
+      animation-delay:${Math.random()*3}s;
+      animation-duration:${2+Math.random()*3}s;
+    `;
+    starsContainer.appendChild(s);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeSlideUp 0.7s ease both';
+        e.target.style.opacity = 1;
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fact-card, .vibe-card, .appr-card').forEach(el => {
+    el.style.opacity = 0;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
